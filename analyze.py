@@ -15,10 +15,11 @@ with open(filename) as f: #open file and close autimatically when block ends
 			terms[word] = terms.get(word,0) + 1
 		word_count+=len(words) #get word length, add to total
 		char_count+=len(line) #get char amount in line, add to total
+by_count = sorted(terms.items(), key=lambda pair: pair[1], reverse=True)
 print("File:", filename)
 print("Lines:", number)
 print("Words:", word_count)
 print("Characters:", char_count)
-print(terms)
-
+for word, count in by_count[:10]:
+	print("Word:",word,"Appeared:", count)
 
